@@ -3,21 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>臺中：林・鐵・光 | 八區精緻建築微縮 3D 聲景地圖</title>
-  <!-- 外部獨立樣式表（沿用原 style.css） -->
+  <meta name="description" content="《臺中：林・鐵・光》八區建築微縮 3D 互動聲景導覽地圖，透過空間漫遊體驗臺中大里至東區跨年代的城市聲音地景。" />
+  <title>臺中：林・鐵・光 | 3D 聲景導覽地圖</title>
   <link rel="stylesheet" href="style.css" />
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Three.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <!-- Google Fonts: Inter & Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 <body class="flex flex-col h-screen w-screen overflow-hidden">
 
-  <!-- ==================== 頂部導覽列 (Top Header) ==================== -->
+  <!-- 頂部導覽列 -->
   <header class="h-14 bg-[#f8f8f5] border-b border-[#e2e2da] px-4 md:px-6 flex items-center justify-between z-40 shrink-0">
     <div class="flex items-center gap-3">
       <div class="w-8 h-8 rounded-full bg-[#365042] text-white flex items-center justify-center font-bold text-xs tracking-wider shadow-sm">
@@ -26,14 +23,13 @@
       <div class="flex items-baseline gap-2.5">
         <h1 class="font-bold text-base md:text-lg tracking-tight text-[#1f2421]">臺中：林・鐵・光</h1>
         <span class="hidden lg:inline-block text-[11px] font-medium tracking-widest text-[#7c827d] uppercase">
-          8-ZONE ARCHITECTURAL DIORAMA · TOKYO_FINAL.MP3
+          8-ZONE ARCHITECTURAL SOUNDSCAPE DIORAMA
         </span>
       </div>
     </div>
 
     <div class="flex items-center gap-2">
-      <!-- 區域感應音訊引擎開關 -->
-      <button id="btnAudioToggle" onclick="toggleAudioEngine()" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#dcdcd3] text-[#2e3531] hover:bg-[#f0f0ea] transition shadow-xs" title="點擊開啟或暫停區域自動感應播放">
+      <button id="btnAudioToggle" onclick="toggleAudioEngine()" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#dcdcd3] text-[#2e3531] hover:bg-[#f0f0ea] transition shadow-xs" title="開啟或暫停區域感應播放">
         <span id="audioIcon" class="w-2 h-2 rounded-full bg-[#365042]"></span>
         <span id="audioBtnText">區域感應聲景：點擊啟動</span>
         <div id="audioEq" class="hidden items-end gap-[2px] h-3.5 ml-0.5">
@@ -43,21 +39,20 @@
         </div>
       </button>
 
-      <!-- 備用本機檔案載入按鈕（預設已自動讀取 ./tokyo_final.mp3） -->
-      <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[#ecece5] hover:bg-[#e2e2d9] text-[#3a423d] transition cursor-pointer" title="預設讀取同目錄 ./tokyo_final.mp3，亦可手動選取該音檔">
+      <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[#ecece5] hover:bg-[#e2e2d9] text-[#3a423d] transition cursor-pointer" title="匯入本機音訊檔案">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
         </svg>
-        <span id="localAudioLabel">tokyo_final.mp3 (8段)</span>
+        <span id="localAudioLabel">全曲音訊 (8段)</span>
         <input type="file" id="localAudioInput" accept="audio/*" class="hidden" onchange="handleSingleAudioUpload(event)" />
       </label>
     </div>
   </header>
 
-  <!-- ==================== 主內容區 ==================== -->
+  <!-- 主內容區 -->
   <div class="flex-1 flex flex-col md:flex-row overflow-hidden relative">
 
-    <!-- 左側建築導覽側邊欄 -->
+    <!-- 左側導覽側邊欄 -->
     <aside id="leftSidebar" class="w-full md:w-[350px] lg:w-[375px] bg-[#f8f8f5] border-b md:border-b-0 md:border-r border-[#e2e2da] flex flex-col justify-between z-30 shrink-0 max-h-[44vh] md:max-h-full transition-all duration-300">
       <div class="p-5 overflow-y-auto flex-1">
         <div class="text-[11px] font-semibold tracking-[0.18em] text-[#7e8580] uppercase mb-1.5">
@@ -67,19 +62,19 @@
           林・鐵・光，<br>八區聲景採集地圖。
         </h2>
         <p class="text-xs leading-relaxed text-[#5c635e] mb-3.5">
-          自由穿梭於八大聲景區域，系統自動對應 <strong>tokyo_final.mp3</strong> 的八段時間軸（0:00–5:05），靠近任一區域時上一首淡出、本區片段自動淡入循環。
+          自由穿梭於八大聲景區域，系統自動對應全曲八段時間軸（0:00–5:13），靠近任一地景時前段淡出、該區聲景自動淡入循環。
         </p>
 
-        <!-- 即時八區淡入淡出狀態監控儀表 -->
+        <!-- 八區即時音量混音狀態 -->
         <div class="bg-white rounded-xl p-3 border border-[#e2e2da] mb-3.5">
           <div class="flex items-center justify-between text-[10px] font-bold text-[#6e7570] uppercase tracking-wider mb-2">
-            <span>八區音檔即時 Crossfade 狀態</span>
-            <span id="crossfadeStateBadge" class="text-[#365042]">01 公園 (0:00–0:56)</span>
+            <span>八區音訊即時 Crossfade 狀態</span>
+            <span id="crossfadeStateBadge" class="text-[#365042]">01 公園 (0:00–1:03)</span>
           </div>
           <div id="zoneMetersGrid" class="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[10px]"></div>
         </div>
 
-        <!-- 分類篩選膠囊 -->
+        <!-- 分類篩選 -->
         <div class="flex items-center gap-1.5 mb-2.5">
           <button onclick="filterStations('all')" id="tab-all" class="filter-tab px-3 py-1 rounded-full text-xs font-medium bg-[#365042] text-white transition">
             全區域 (8)
@@ -95,32 +90,32 @@
           </button>
         </div>
 
-        <!-- 01 - 08 編號地景列表 -->
+        <!-- 地景列表 -->
         <div id="stationList" class="divide-y divide-[#e8e8e0] border-t border-b border-[#e8e8e0]"></div>
       </div>
 
       <div class="px-5 py-3 bg-[#f2f2ed] border-t border-[#e2e2da] text-[11px] text-[#6d736e] flex items-center justify-between">
         <div>
           <div class="font-semibold text-[#2d332f]">國立臺中教育大學音樂學系</div>
-          <div class="text-[10px] mt-0.5">陳定吾 · tokyo_final.mp3 八段聲景模型</div>
+          <div class="text-[10px] mt-0.5">陳定吾 · 3D 互動聲景作品</div>
         </div>
         <div class="px-2.5 py-1 rounded-md bg-white border border-[#dcdcd3] font-mono text-[10px] font-semibold text-[#365042]">
-          05:05 FULL
+          05:13 · 80 BPM
         </div>
       </div>
     </aside>
 
-    <!-- 右側 3D 畫布與互動浮動介面 -->
+    <!-- 右側 3D 畫布與互動介面 -->
     <main class="flex-1 relative canvas-dot-grid overflow-hidden" id="viewportContainer">
       <canvas id="threeCanvas" class="w-full h-full block outline-none cursor-grab active:cursor-grabbing"></canvas>
       <div id="labelsContainer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
 
-      <!-- ==================== Mode A (總覽模式) UI ==================== -->
+      <!-- 總覽模式介面 -->
       <div id="overviewUI">
         <div class="absolute top-4 left-4 flex items-center gap-2 z-20">
           <div class="bg-white/95 backdrop-blur-xs border border-[#dcdcd3] px-3.5 py-1.5 rounded-full shadow-xs flex items-center gap-2 text-xs font-medium text-[#2c332f]">
             <span class="w-2 h-2 rounded-full bg-[#365042] animate-pulse"></span>
-            <span id="overviewAudioStatus">拖曳旋轉視角・滾輪縮放微觀細節・點擊地標或進入 3D 漫遊</span>
+            <span id="overviewAudioStatus">拖曳旋轉視角・滾輪縮放細節・點擊地標或進入 3D 漫遊</span>
           </div>
         </div>
 
@@ -132,7 +127,7 @@
           </svg>
         </div>
 
-        <!-- 選中地標後彈出的白色資訊卡片 -->
+        <!-- 地標詳細資訊卡片 -->
         <div id="detailCard" class="hidden absolute bottom-20 left-4 right-4 sm:right-auto sm:w-[395px] bg-white/98 backdrop-blur-md rounded-2xl p-5 shadow-xl border border-[#e2e2da] z-30 transition-all duration-300">
           <div class="flex items-start justify-between gap-2 mb-1.5">
             <span id="cardCategory" class="text-[10px] font-bold tracking-[0.15em] uppercase text-[#4a6b59] bg-[#eef3f0] px-2.5 py-0.5 rounded-full">
@@ -147,13 +142,13 @@
 
           <div class="flex items-baseline justify-between mb-2">
             <h3 id="cardTitle" class="text-xl font-bold text-[#1f2421]">01 公園</h3>
-            <span id="cardTime" class="text-xs font-mono font-semibold text-[#365042]">0:00 – 0:56</span>
+            <span id="cardTime" class="text-xs font-mono font-semibold text-[#365042]">0:00 – 1:03</span>
           </div>
 
           <p id="cardDesc" class="text-xs leading-relaxed text-[#4f5651] mb-3.5"></p>
 
           <div class="bg-[#f7f7f3] rounded-xl p-3 border border-[#e6e6de] mb-3.5">
-            <div class="text-[10px] font-bold text-[#6e7570] uppercase tracking-wider mb-1.5">採樣素材與環境聲響元素</div>
+            <div class="text-[10px] font-bold text-[#6e7570] uppercase tracking-wider mb-1.5">採樣素材與聲響設計</div>
             <div id="cardFxList" class="space-y-1 text-[11px] text-[#2f3632]"></div>
           </div>
 
@@ -165,7 +160,7 @@
           </button>
         </div>
 
-        <!-- 右側垂直縮放與重置控制 -->
+        <!-- 視角縮放控制 -->
         <div class="hidden sm:flex flex-col bg-white/95 backdrop-blur-xs border border-[#dcdcd3] rounded-full shadow-md overflow-hidden absolute right-5 top-1/2 -translate-y-1/2 z-20">
           <button onclick="zoomCamera(-5)" class="p-2.5 text-[#3b423e] hover:bg-[#f2f2ed] transition border-b border-[#ecece4]" title="放大">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m-6-6h6m-6 0H6"/></svg>
@@ -178,7 +173,7 @@
           </button>
         </div>
 
-        <!-- 左下角圖例 -->
+        <!-- 地景圖例 -->
         <div class="hidden lg:flex absolute bottom-5 left-5 bg-white/90 backdrop-blur-xs border border-[#dcdcd3] px-4 py-2 rounded-full shadow-xs items-center gap-4 text-[11px] text-[#555c57] z-20">
           <div class="flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-full bg-[#4a7c59]"></span>
@@ -194,7 +189,7 @@
           </div>
         </div>
 
-        <!-- 右下角進入漫遊按鈕 -->
+        <!-- 進入漫遊按鈕 -->
         <div class="absolute bottom-5 right-5 flex items-center gap-2.5 z-30">
           <button onclick="enterWalkthroughMode()" class="px-5 py-2.5 rounded-full bg-[#243b30] hover:bg-[#192b22] text-white text-xs font-semibold shadow-lg flex items-center gap-2 transition transform hover:-translate-y-0.5">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -206,7 +201,7 @@
         </div>
       </div>
 
-      <!-- ==================== Mode B (3D 聲景漫遊模式) HUD ==================== -->
+      <!-- 3D 聲景漫遊介面 -->
       <div id="walkthroughUI" class="hidden absolute inset-0 pointer-events-none z-30">
         <div class="absolute top-4 left-4 pointer-events-auto flex items-center gap-2">
           <div class="bg-white/95 backdrop-blur-xs border border-[#dcdcd3] px-3.5 py-1.5 rounded-full shadow-sm flex items-center gap-2 text-xs font-semibold text-[#1f2421]">
@@ -215,28 +210,28 @@
           </div>
         </div>
 
-        <!-- 頂部中央探索狀態與即時淡入淡出資訊 -->
+        <!-- 頂部區域狀態欄 -->
         <div class="absolute top-4 left-1/2 -translate-x-1/2 pointer-events-auto hidden md:flex flex-col items-center">
           <div class="bg-[#232926]/90 backdrop-blur-md text-white px-5 py-2 rounded-2xl shadow-lg border border-white/10 text-center">
             <div id="walkHudTitle" class="text-xs font-semibold tracking-wide">
-              目前區域：01 公園（長）
+              目前區域：01 公園
             </div>
             <div id="walkHudSub" class="text-[11px] text-[#b8c2bc] mt-0.5 font-mono">
-              tokyo_final.mp3 · 0:00–0:56 播放中
+              聲景時間軸 · 01 公園（0:00–1:03）播放中
             </div>
           </div>
         </div>
 
         <div class="absolute top-4 right-4 pointer-events-auto flex items-center gap-2">
           <select id="teleportSelect" onchange="teleportToStation(this.value)" class="bg-white/95 border border-[#dcdcd3] rounded-full px-3.5 py-1.5 text-xs font-medium text-[#242926] shadow-sm outline-none cursor-pointer">
-            <option value="0">01 公園（0:00–0:56）</option>
-            <option value="1">02 工廠（0:56–1:42）</option>
-            <option value="2">03 廟・靜謐（1:42–2:04）</option>
-            <option value="3">04 住宅區（2:04–2:30）</option>
-            <option value="4">05 綠園道（2:30–3:37）</option>
-            <option value="5">06 廟・慶典（3:37–4:18）</option>
-            <option value="6">07 LaLaport（4:18–4:30）</option>
-            <option value="7">08 臺中火車站（4:30–5:05）</option>
+            <option value="0">01 公園（0:00–1:03）</option>
+            <option value="1">02 工廠（1:03–1:42）</option>
+            <option value="2">03 廟・靜謐（1:42–2:24）</option>
+            <option value="3">04 住宅區（2:24–3:12）</option>
+            <option value="4">05 綠園道（3:12–3:58）</option>
+            <option value="5">06 廟・慶典（3:58–4:30）</option>
+            <option value="6">07 LaLaport（4:30–4:57）</option>
+            <option value="7">08 臺中火車站（4:57–5:13）</option>
           </select>
 
           <button onclick="toggleFirstPerson()" id="btnFirstPerson" class="bg-white/95 hover:bg-[#f0f0ea] border border-[#dcdcd3] rounded-full px-3.5 py-1.5 text-xs font-medium text-[#242926] shadow-sm transition">
@@ -248,7 +243,7 @@
           </button>
         </div>
 
-        <!-- 左下角小地圖雷達 -->
+        <!-- 左下角小地圖 -->
         <div class="hidden sm:block absolute bottom-5 left-5 pointer-events-auto bg-white/95 backdrop-blur-xs p-2 rounded-2xl shadow-lg border border-[#dcdcd3]">
           <canvas id="miniMapCanvas" width="180" height="132" class="rounded-xl bg-[#efefe9] block"></canvas>
           <div class="text-[10px] font-medium text-center text-[#5c635e] mt-1.5" id="miniMapZoneText">
@@ -256,7 +251,7 @@
           </div>
         </div>
 
-        <!-- NPC 聲響信標互動對話框 -->
+        <!-- 互動對話框 -->
         <div id="npcDialogCard" class="hidden absolute bottom-24 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 right-5 w-[325px] bg-white/98 backdrop-blur-md rounded-2xl p-5 shadow-2xl border border-[#e2e2da] pointer-events-auto transition-all">
           <div id="npcRole" class="text-[10px] font-bold tracking-widest uppercase text-[#4a6b59] mb-0.5"></div>
           <h4 id="npcName" class="text-lg font-bold text-[#1f2421] mb-2"></h4>
@@ -288,12 +283,10 @@
     </main>
   </div>
 
-  <div id="toastBanner" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 bg-[#1f2421] text-white px-4 py-2.5 rounded-full text-xs font-medium shadow-xl z-50 transition-opacity">
-    提示訊息
-  </div>
+  <div id="toastBanner" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 bg-[#1f2421] text-white px-4 py-2.5 rounded-full text-xs font-medium shadow-xl z-50 transition-opacity"></div>
 
   <script>
-    // ==================== 1. 大尺度地圖 (68 x 48) 與 tokyo_final.mp3 八段精準時間軸 ====================
+    // ==================== 1. 地圖參數與八區聲景時間軸配置 ====================
     const MAP_WIDTH = 68;
     const MAP_DEPTH = 48;
     const DEFAULT_AUDIO_FILE = "./tokyo_final.mp3";
@@ -302,19 +295,19 @@
       {
         id: 0,
         shortLabel: "01 公園",
-        label: "01 公園（0:00–0:56）",
-        timeRange: "0:00 – 0:56",
+        label: "01 公園（0:00–1:03）",
+        timeRange: "0:00 – 1:03",
         startTime: 0,
-        endTime: 56,
+        endTime: 63,
         pos: { x: -24.5, z: 13.0 },
         barColor: "#4a7c59"
       },
       {
         id: 1,
         shortLabel: "02 工廠",
-        label: "02 工廠（0:56–1:42）",
-        timeRange: "0:56 – 1:42",
-        startTime: 56,
+        label: "02 工廠（1:03–1:42）",
+        timeRange: "1:03 – 1:42",
+        startTime: 63,
         endTime: 102,
         pos: { x: -24.0, z: -1.0 },
         barColor: "#6e7a80"
@@ -322,60 +315,60 @@
       {
         id: 2,
         shortLabel: "03 廟・靜謐",
-        label: "03 廟・靜謐（1:42–2:04）",
-        timeRange: "1:42 – 2:04",
+        label: "03 廟・靜謐（1:42–2:24）",
+        timeRange: "1:42 – 2:24",
         startTime: 102,
-        endTime: 124,
+        endTime: 144,
         pos: { x: -23.0, z: -15.5 },
         barColor: "#b83b2b"
       },
       {
         id: 3,
         shortLabel: "04 住宅區",
-        label: "04 住宅區（2:04–2:30）",
-        timeRange: "2:04 – 2:30",
-        startTime: 124,
-        endTime: 150,
+        label: "04 住宅區（2:24–3:12）",
+        timeRange: "2:24 – 3:12",
+        startTime: 144,
+        endTime: 192,
         pos: { x: -7.0, z: -14.0 },
         barColor: "#c47d56"
       },
       {
         id: 4,
         shortLabel: "05 綠園道",
-        label: "05 綠園道（2:30–3:37）",
-        timeRange: "2:30 – 3:37",
-        startTime: 150,
-        endTime: 217,
+        label: "05 綠園道（3:12–3:58）",
+        timeRange: "3:12 – 3:58",
+        startTime: 192,
+        endTime: 238,
         pos: { x: -5.0, z: 2.0 },
         barColor: "#5c8d6b"
       },
       {
         id: 5,
         shortLabel: "06 廟・慶典",
-        label: "06 廟・慶典（3:37–4:18）",
-        timeRange: "3:37 – 4:18",
-        startTime: 217,
-        endTime: 258,
+        label: "06 廟・慶典（3:58–4:30）",
+        timeRange: "3:58 – 4:30",
+        startTime: 238,
+        endTime: 270,
         pos: { x: 8.5, z: 12.5 },
         barColor: "#9e2a2b"
       },
       {
         id: 6,
         shortLabel: "07 LaLaport",
-        label: "07 LaLaport（4:18–4:30）",
-        timeRange: "4:18 – 4:30",
-        startTime: 258,
-        endTime: 270,
+        label: "07 LaLaport（4:30–4:57）",
+        timeRange: "4:30 – 4:57",
+        startTime: 270,
+        endTime: 297,
         pos: { x: 23.5, z: 7.5 },
         barColor: "#4f6d7a"
       },
       {
         id: 7,
         shortLabel: "08 火車站",
-        label: "08 臺中火車站（4:30–5:05）",
-        timeRange: "4:30 – 5:05",
-        startTime: 270,
-        endTime: 305,
+        label: "08 臺中火車站（4:57–5:13）",
+        timeRange: "4:57 – 5:13",
+        startTime: 297,
+        endTime: 313,
         pos: { x: 23.0, z: -12.0 },
         barColor: "#8b4536"
       }
@@ -386,18 +379,18 @@
         id: 0,
         zoneId: 0,
         num: "01",
-        name: "公園（長）",
+        name: "公園",
         shortName: "01 公園",
         category: "nature",
-        categoryLabel: "ZONE 01 · PARK · 0:00 – 0:56",
-        time: "0:00 – 0:56 (56秒)",
+        categoryLabel: "ZONE 01 · PARK · 0:00 – 1:03",
+        time: "0:00 – 1:03",
         desc: "大里溪畔的社區公園。踏過鋪滿落葉的草地與石板，耳邊交織著樹梢鳥鳴、池畔水聲，以及操場傳來的盪鞦韆鐵鍊聲與晨間體操口令。",
         fx: [
-          "聲響元素：踩落葉聲、鳥叫、池塘水聲、盪鞦韆擺盪、體操",
-          "對應音段：tokyo_final.mp3 · 第 1 段（0:00 – 0:56）"
+          "採樣素材：踩落葉聲、樹林鳥叫、池塘水聲、盪鞦韆、晨間體操",
+          "聲響處理：顆粒合成器切碎風聲與落葉聲，搭配濾波器長音鋪底"
         ],
         npcName: "公園晨運長輩",
-        npcRole: "區域 01 · 0:00 – 0:56",
+        npcRole: "區域 01 · 0:00 – 1:03",
         npcQuote: "「早安！公園裡有池塘水聲、樹林鳥叫、踩落葉的沙沙聲，還有小朋友盪鞦韆與早起做體操的節奏。」",
         pos: { x: -22.0, z: 13.5 },
         npcPos: { x: -20.8, z: 12.6 },
@@ -407,18 +400,18 @@
         id: 1,
         zoneId: 1,
         num: "02",
-        name: "工廠（短）",
+        name: "工廠",
         shortName: "02 工廠",
         category: "urban",
-        categoryLabel: "ZONE 02 · FACTORY · 0:56 – 1:42",
-        time: "0:56 – 1:42 (46秒)",
-        desc: "緊鄰住宅邊緣的中小型鐵工廠。半開的鐵捲門內傳出老師傅播放的 AM/FM 收音機廣播，夾雜車床與沖壓機械操作聲、排風扇運轉噪音。",
+        categoryLabel: "ZONE 02 · FACTORY · 1:03 – 1:42",
+        time: "1:03 – 1:42",
+        desc: "緊鄰住宅邊緣的中小型鐵工廠。半開的鐵捲門內傳出老師傅播放的收音機廣播，夾雜車床與沖壓機械操作聲、排風扇運轉噪音。",
         fx: [
-          "聲響元素：收音機廣播、機械操作聲、工業底噪",
-          "對應音段：tokyo_final.mp3 · 第 2 段（0:56 – 1:42）"
+          "採樣素材：收音機廣播、車床機械操作聲、工廠低頻底噪",
+          "聲響處理：過載失真、降頻與金屬共振處理，重現鐵皮廠房張力"
         ],
         npcName: "鐵工廠機械師傅",
-        npcRole: "區域 02 · 0:56 – 1:42",
+        npcRole: "區域 02 · 1:03 – 1:42",
         npcQuote: "「工廠裡的聲音節奏明快，老師傅的收音機廣播配著車床機械操作與排風扇的工業噪音。」",
         pos: { x: -21.5, z: 0.8 },
         npcPos: { x: -20.3, z: 0.2 },
@@ -428,19 +421,19 @@
         id: 2,
         zoneId: 2,
         num: "03",
-        name: "廟・靜謐香火（短）",
+        name: "廟・靜謐香火",
         shortName: "03 廟（靜謐）",
         category: "culture",
-        categoryLabel: "ZONE 03 · TEMPLE · 1:42 – 2:04",
-        time: "1:42 – 2:04 (22秒)",
-        desc: "西北角的靜謐在地廟宇。信眾虔誠地擲筊（盛杯）敲擊石地、打火機點燃線香、銅板投入香油錢箱的清脆聲響，伴隨微弱誦經聲與暮鼓晨鐘。",
+        categoryLabel: "ZONE 03 · TEMPLE · 1:42 – 2:24",
+        time: "1:42 – 2:24",
+        desc: "西北角的靜謐在地廟宇。微弱誦經聲與信眾低語在廟埕迴盪，伴隨沉穩的鼓聲與鐘聲，呈現早期聚落信仰帶給人的安定感。",
         fx: [
-          "聲響元素：擲筊盛杯、微弱念經、打火機點香、香油錢、鼓、鐘",
-          "對應音段：tokyo_final.mp3 · 第 3 段（1:42 – 2:04）"
+          "採樣素材：微弱誦經聲、信眾低語、鼓聲、鐘聲",
+          "聲響處理：低頻殘響與鐘鼓泛音交織，營造傳統聚落安定氛圍"
         ],
         npcName: "廟宇管理員",
-        npcRole: "區域 03 · 1:42 – 2:04",
-        npcQuote: "「仔細聽，打火機點香、香油錢銅板、擲筊盛杯，還有微弱的念經與鐘鼓聲，構成平靜的香火聲景。」",
+        npcRole: "區域 03 · 1:42 – 2:24",
+        npcQuote: "「仔細聽，微弱的誦經聲、信眾低語，還有沉穩的鼓聲與鐘聲，構成平靜安定的香火聲景。」",
         pos: { x: -21.2, z: -13.2 },
         npcPos: { x: -20.1, z: -14.0 },
         color: 0xb83b2b
@@ -452,16 +445,16 @@
         name: "住宅區",
         shortName: "04 住宅區",
         category: "culture",
-        categoryLabel: "ZONE 04 · RESIDENTIAL · 2:04 – 2:30",
-        time: "2:04 – 2:30 (26秒)",
-        desc: "典型的臺灣透天厝街區。傍晚時分巷弄裡飄出砧板切菜與大火快炒的鍋鏟聲，客廳電視正播著晚間新聞主題曲，騎樓前有人拿著水管替盆栽澆水。",
+        categoryLabel: "ZONE 04 · RESIDENTIAL · 2:24 – 3:12",
+        time: "2:24 – 3:12",
+        desc: "典型的臺灣透天厝街區。傍晚時分巷弄裡空間感變得非常貼身，騎樓前有人替盆栽澆水，混雜著巷弄裡的車流碎片聲。",
         fx: [
-          "聲響元素：切菜炒菜聲、電視新聞主題曲、騎樓澆花水聲",
-          "對應音段：tokyo_final.mp3 · 第 4 段（2:04 – 2:30）"
+          "採樣素材：騎樓澆花水聲、巷弄車流碎片",
+          "聲響處理：極短切片重組與空間濾波，呼應老住宅區密集建築肌理"
         ],
         npcName: "巷弄住戶鄰居",
-        npcRole: "區域 04 · 2:04 – 2:30",
-        npcQuote: "「一到傍晚，每戶人家都在切菜炒菜，電視新聞主題曲準時響起，門口還會聽到澆花的灑水聲。」",
+        npcRole: "區域 04 · 2:24 – 3:12",
+        npcQuote: "「一到傍晚，騎樓門口會聽到澆花的灑水聲，跟巷弄裡零星經過的車流碎片交織在一起。」",
         pos: { x: -7.0, z: -14.0 },
         npcPos: { x: -5.6, z: -14.0 },
         color: 0xc47d56
@@ -473,16 +466,16 @@
         name: "綠園道",
         shortName: "05 綠園道",
         category: "nature",
-        categoryLabel: "ZONE 05 · GREENWAY · 2:30 – 3:37",
-        time: "2:30 – 3:37 (67秒)",
-        desc: "位於地圖中央的都市林蔭綠園道，沒有任何鐵道設施，純粹由雙排喬木步道與兩側城市車道構成。在蟬鳴（禪意）與鳥叫之間，穿插著偶爾駛過的汽車聲。",
+        categoryLabel: "ZONE 05 · GREENWAY · 3:12 – 3:58",
+        time: "3:12 – 3:58",
+        desc: "位於地圖中央的都市林蔭綠園道，由雙排喬木步道與兩側城市車道構成。在蟬鳴與鳥叫之間，穿插著清脆的腳踏車鈴聲與偶爾駛過的汽車聲。",
         fx: [
-          "聲響元素：禪（蟬鳴與靜謐氛圍）、汽車駛過聲、樹林鳥叫",
-          "對應音段：tokyo_final.mp3 · 第 5 段（2:30 – 3:37）"
+          "採樣素材：蟬鳴靜謐氛圍、腳踏車鈴聲、汽車駛過聲、樹林鳥叫",
+          "聲響處理：自動聲像（Auto-Pan）營造騎車穿過樹影的左右耳流動感"
         ],
         npcName: "綠園道散步旅人",
-        npcRole: "區域 05 · 2:30 – 3:37",
-        npcQuote: "「這條綠園道沒有鐵軌，只有濃密的樹蔭、鳥叫與帶有禪意的空間感，偶爾聽見旁邊馬路的汽車經過。」",
+        npcRole: "區域 05 · 3:12 – 3:58",
+        npcQuote: "「沿著林蔭綠園道漫步，濃密的樹蔭下有鳥叫聲與清脆的腳踏車鈴聲，偶爾聽見旁邊馬路的汽車經過。」",
         pos: { x: -5.0, z: 2.0 },
         npcPos: { x: -3.5, z: 2.0 },
         color: 0x5c8d6b
@@ -491,18 +484,18 @@
         id: 5,
         zoneId: 5,
         num: "06",
-        name: "廟・廟埕慶典（長）",
+        name: "廟・廟埕慶典",
         shortName: "06 廟（慶典）",
         category: "culture",
-        categoryLabel: "ZONE 06 · TEMPLE FESTIVAL · 3:37 – 4:18",
-        time: "3:37 – 4:18 (41秒)",
-        desc: "香火鼎盛的大廟埕正在酬神演戲！戲棚上傳來高亢熱鬧的北管鑼鼓嗩吶與布袋戲口白對打，台下觀眾聚精會神，廟口馬路偶爾傳來經過的車聲。",
+        categoryLabel: "ZONE 06 · TEMPLE FESTIVAL · 3:58 – 4:30",
+        time: "3:58 – 4:30",
+        desc: "香火鼎盛的大廟埕正在酬神演戲。戲棚上傳來高亢熱鬧的北管鑼鼓嗩吶與布袋戲口白對打，台下觀眾聚精會神，廟口馬路偶爾傳來經過的車聲。",
         fx: [
-          "聲響元素：北管音樂、布袋戲熱鬧演出、偶爾經過的車聲",
-          "對應音段：tokyo_final.mp3 · 第 6 段（3:37 – 4:18）"
+          "採樣素材：北管音樂、布袋戲熱鬧演出、廟口偶爾經過的車聲",
+          "聲響處理：傳統戲曲節奏與現場環境聲疊加，展現民俗文化生命力"
         ],
         npcName: "布袋戲戲迷",
-        npcRole: "區域 06 · 3:37 – 4:18",
+        npcRole: "區域 06 · 3:58 – 4:30",
         npcQuote: "「今天廟埕演野台布袋戲，北管鑼鼓打得超熱鬧，完全展現臺灣廟會旺盛的生命力！」",
         pos: { x: 8.5, z: 14.8 },
         npcPos: { x: 7.1, z: 14.8 },
@@ -515,15 +508,15 @@
         name: "LaLaport 市中心",
         shortName: "07 LaLaport",
         category: "urban",
-        categoryLabel: "ZONE 07 · DOWNTOWN MALL · 4:18 – 4:30",
-        time: "4:18 – 4:30 (12秒)",
+        categoryLabel: "ZONE 07 · DOWNTOWN MALL · 4:30 – 4:57",
+        time: "4:30 – 4:57",
         desc: "東區現代化大型購物中心南北雙館與空中連通廊道。廣場上匯聚逛街人潮交談聲，側邊卸貨區傳來物流貨車倒車與方向燈滴答聲，伴隨市區偶爾車聲。",
         fx: [
-          "聲響元素：逛街人潮、物流貨車方向燈提示音、市區偶爾車聲",
-          "對應音段：tokyo_final.mp3 · 第 7 段（4:18 – 4:30）"
+          "採樣素材：逛街人潮、物流貨車方向燈提示音、市區車流",
+          "聲響處理：高頻開啟與空間擴展，呈現當代都市商業空間的明快節奏"
         ],
         npcName: "商圈聲景觀察員",
-        npcRole: "區域 07 · 4:18 – 4:30",
+        npcRole: "區域 07 · 4:30 – 4:57",
         npcQuote: "「這裡充滿現代都市的節奏——假日人潮聲、路口車流，還有卸貨區貨車打方向燈的規律聲響。」",
         pos: { x: 22.5, z: 7.5 },
         npcPos: { x: 21.1, z: 7.5 },
@@ -536,15 +529,15 @@
         name: "臺中火車站",
         shortName: "08 臺中火車站",
         category: "urban",
-        categoryLabel: "ZONE 08 · TAICHUNG STATION · 4:30 – 5:05",
-        time: "4:30 – 5:05 (35秒)",
+        categoryLabel: "ZONE 08 · TAICHUNG STATION · 4:57 – 5:13",
+        time: "4:57 – 5:13",
         desc: "結合 1917 紅磚鐘塔舊站與高架蝶翼大屋頂新站的交通樞紐。大廳與月台交織著火車進站煞車聲、閘門刷票卡聲、南來北往人潮，以及多國語言火車廣播。",
         fx: [
-          "聲響元素：火車廣播、人潮、火車進站煞車聲、刷票卡聲、多國語言",
-          "對應音段：tokyo_final.mp3 · 第 8 段（4:30 – 5:05）"
+          "採樣素材：多國語言火車廣播、人潮、火車進站煞車聲、閘門刷票卡聲",
+          "聲響處理：多層次聲景堆疊與寬廣空間感，為跨年代旅程收尾"
         ],
         npcName: "臺中車站值班站長",
-        npcRole: "區域 08 · 4:30 – 5:05",
+        npcRole: "區域 08 · 4:57 – 5:13",
         npcQuote: "「歡迎來到臺中火車站！刷票卡的嗶嗶聲、列車進站煞車聲與多國語言廣播，交織出車站獨有的聲景。」",
         pos: { x: 23.0, z: -9.2 },
         npcPos: { x: 21.6, z: -8.6 },
@@ -552,7 +545,7 @@
       }
     ];
 
-    // ==================== 2. 實體碰撞系統 (AABB 矩形碰撞箱) ====================
+    // ==================== 2. 實體碰撞系統 ====================
     const COLLIDER_BOXES = [];
     const PLAYER_RADIUS = 0.42;
 
@@ -588,7 +581,7 @@
     let activeNpcStationId = null;
     let currentNearestStationId = 0;
 
-    // ==================== 3. 側邊欄列表、八區音量儀表與卡片互動 ====================
+    // ==================== 3. 側邊欄列表與資訊卡片互動 ====================
     function renderZoneMetersGrid() {
       const grid = document.getElementById("zoneMetersGrid");
       if (!grid) return;
@@ -695,7 +688,7 @@
       toast._timer = setTimeout(() => toast.classList.add("hidden"), 3200);
     }
 
-    // ==================== 4. tokyo_final.mp3 八段時間軸 + 雙軌 Crossfade 引擎 ====================
+    // ==================== 4. 八區音訊時間軸與 Crossfade 引擎 ====================
     let audioCtx = null;
     let audioEnabled = false;
     let userMutedManually = false;
@@ -794,9 +787,9 @@
       if (readyTracks.length > 0) {
         btnText.textContent = audioEnabled
           ? `播放中：${currentZoneLabel}`
-          : `tokyo_final.mp3 已就緒 (點擊播放)`;
+          : "聲景音訊已就緒 (點擊播放)";
       } else {
-        btnText.textContent = audioEnabled ? `備援合成器：${currentZoneLabel}` : "請選取 tokyo_final.mp3";
+        btnText.textContent = audioEnabled ? `環境合成音：${currentZoneLabel}` : "請匯入音訊檔案";
       }
     }
 
@@ -850,13 +843,13 @@
 
       const walkHudSub = document.getElementById("walkHudSub");
       if (walkHudSub) {
-        walkHudSub.textContent = `tokyo_final.mp3 · ${zoneObj.label} 播放中`;
+        walkHudSub.textContent = `聲景時間軸 · ${zoneObj.label} 播放中`;
       }
 
       updateLoadedStatusBadge();
 
       if (previousZoneId !== activeZoneId && isWalkthroughMode) {
-        showToast(`切換至 ${zoneObj.label}（上一首淡出 → 本段淡入）`);
+        showToast(`切換至 ${zoneObj.label}`);
       }
 
       triggerZoneCrossfade(previousZoneId, activeZoneId, forceRestart);
@@ -924,7 +917,6 @@
           const segEnd = track.endTime;
           const segDuration = Math.max(1, segEnd - segStart);
 
-          // 若超出本區指定時間軸範圍，無縫跳回本區起點循環
           if (cur < segStart - 0.08) {
             track.audio.currentTime = segStart;
           } else if (cur >= segEnd - 0.06 || track.audio.ended) {
@@ -932,7 +924,6 @@
             if (track.audio.paused) track.audio.play().catch(() => {});
           }
 
-          // 片段起訖邊緣平滑包絡（自適應長度，確保 12 秒的第 7 段也清晰飽滿）
           const edgeFadeSec = Math.min(1.2, segDuration * 0.16);
           const elapsed = Math.max(0, track.audio.currentTime - segStart);
           const remaining = Math.max(0, segEnd - track.audio.currentTime);
@@ -1002,7 +993,7 @@
       userMutedManually = !nextState;
       setAudioPlaybackState(nextState);
       if (nextState) {
-        showToast(`已啟動 tokyo_final.mp3 感應播放：${AUDIO_ZONES[activeZoneId].label}`);
+        showToast(`已啟動區域感應播放：${AUDIO_ZONES[activeZoneId].label}`);
       }
     }
 
@@ -1032,10 +1023,10 @@
       userMutedManually = false;
       setAudioPlaybackState(true);
       triggerZoneCrossfade(-1, activeZoneId, true);
-      showToast(`已載入 ${file.name}，八個區域已自動綁定對應時間軸！`);
+      showToast(`已載入 ${file.name}，八區時間軸已同步啟動`);
     }
 
-    // ==================== 5. Three.js 建築微縮模型、地形、溪流、拱橋引擎 ====================
+    // ==================== 5. Three.js 3D 場景與微縮建築建模 ====================
     let scene, camera, renderer;
     let landmarkAnchors = [];
     let soundBeacons = [];
@@ -1064,7 +1055,7 @@
     const proceduralTextures = {};
 
     function createProceduralTextures() {
-      // 1. 臺灣紅磚紋理 + 凹凸貼圖
+      // 紅磚紋理與凹凸貼圖
       const brickCanvas = document.createElement("canvas");
       const brickBumpCanvas = document.createElement("canvas");
       brickCanvas.width = brickBumpCanvas.width = 256;
@@ -1095,7 +1086,7 @@
       brickBump.repeat.set(2, 2);
       proceduralTextures.brickBump = brickBump;
 
-      // 2. 臺灣透天厝二丁掛磁磚外牆紋理 + 凹凸貼圖
+      // 透天厝二丁掛磁磚紋理
       const tileCanvas = document.createElement("canvas");
       const tileBumpCanvas = document.createElement("canvas");
       tileCanvas.width = tileBumpCanvas.width = 256;
@@ -1126,7 +1117,7 @@
       tileBump.repeat.set(2, 2);
       proceduralTextures.tileBump = tileBump;
 
-      // 3. 工廠浪板金屬紋理 + 凹凸貼圖
+      // 工廠浪板金屬紋理
       const metalCanvas = document.createElement("canvas");
       const metalBumpCanvas = document.createElement("canvas");
       metalCanvas.width = metalBumpCanvas.width = 128;
@@ -1154,7 +1145,7 @@
       metalBump.repeat.set(6, 2);
       proceduralTextures.corrugatedBump = metalBump;
 
-      // 4. 商業玻璃帷幕紋理
+      // 商業玻璃帷幕紋理
       const glassCanvas = document.createElement("canvas");
       glassCanvas.width = 256; glassCanvas.height = 256;
       const gCtx = glassCanvas.getContext("2d");
@@ -1175,7 +1166,7 @@
       glassTex.wrapS = glassTex.wrapT = THREE.RepeatWrapping;
       proceduralTextures.curtainWall = glassTex;
 
-      // 5. 柏油馬路紋理
+      // 柏油馬路紋理
       const roadCanvas = document.createElement("canvas");
       roadCanvas.width = 256; roadCanvas.height = 128;
       const rCtx = roadCanvas.getContext("2d");
@@ -1196,7 +1187,7 @@
       roadTex.repeat.set(5, 1);
       proceduralTextures.asphalt = roadTex;
 
-      // 6. 建築模型石材地板紋理 + 切縫凹凸貼圖
+      // 展台石材地板紋理
       const stoneCanvas = document.createElement("canvas");
       const stoneBumpCanvas = document.createElement("canvas");
       stoneCanvas.width = stoneBumpCanvas.width = 512;
@@ -1231,7 +1222,7 @@
       stoneBump.repeat.set(14, 10);
       proceduralTextures.stoneBump = stoneBump;
 
-      // 7. 溫潤胡桃木紋理
+      // 木質底座紋理
       const woodCanvas = document.createElement("canvas");
       woodCanvas.width = 256; woodCanvas.height = 256;
       const wCtx = woodCanvas.getContext("2d");
@@ -1246,7 +1237,7 @@
       woodTex.wrapS = woodTex.wrapT = THREE.RepeatWrapping;
       proceduralTextures.wood = woodTex;
 
-      // 8. 傳統瓦片紋理 + 凹凸貼圖
+      // 傳統廟宇瓦片紋理
       const roofCanvas = document.createElement("canvas");
       const roofBumpCanvas = document.createElement("canvas");
       roofCanvas.width = roofBumpCanvas.width = 128;
@@ -1271,7 +1262,7 @@
       roofBump.repeat.set(4, 2);
       proceduralTextures.roofBump = roofBump;
 
-      // 9. 動態水面波紋貼圖
+      // 水面波紋貼圖
       const waterCanvas = document.createElement("canvas");
       waterCanvas.width = 256; waterCanvas.height = 256;
       const wtCtx = waterCanvas.getContext("2d");
@@ -1292,7 +1283,7 @@
       waterTex.repeat.set(16, 2);
       proceduralTextures.waterRipple = waterTex;
 
-      // 10. 地面軟接觸陰影漸層貼圖
+      // 地面接觸陰影貼圖
       const shadowCanvas = document.createElement("canvas");
       shadowCanvas.width = 128; shadowCanvas.height = 128;
       const shCtx = shadowCanvas.getContext("2d");
@@ -1378,7 +1369,7 @@
       swayingLanterns = [];
       incenseSmokePuffs = [];
 
-      // ==================== 1. 精緻建築微縮模型展台地板 (68 x 48) ====================
+      // 建築模型展台底座
       const plinthGroup = new THREE.Group();
 
       const baseMesh = new THREE.Mesh(
@@ -1440,20 +1431,20 @@
 
       scene.add(plinthGroup);
 
-      // ==================== 2. 精緻下凹砌石河道與動態水波溪流 ====================
+      // 溪流河道與雙跨溪拱橋
       buildRefinedRiverAndBridges();
 
-      // ==================== 3. 八大精緻寫實區域建模（座標完全不變） ====================
+      // 八大聲景區域建築模型
       buildRealisticPark(-26.2, 13.5);
       buildRealisticFactory(-26.0, -1.0);
       buildRealisticQuietTemple(-24.8, -16.8);
       buildRealisticResidential(-7.0, -14.0);
-      buildRealisticGreenwayNoTracks(-5.0, 2.0);
+      buildRealisticGreenway(-5.0, 2.0);
       buildRealisticFestivalTemple(8.5, 10.5);
       buildRealisticLaLaport(24.0, 7.5);
       buildTaichungTrainStation(23.5, -13.5);
 
-      // ==================== 4. 八個區域浮動標籤與實體人物 ====================
+      // 空間地標標籤與人物配置
       STATIONS.forEach((st) => {
         const anchor = new THREE.Object3D();
         anchor.position.set(st.pos.x, st.id === 7 ? 6.0 : 4.2, st.pos.z);
@@ -1491,7 +1482,7 @@
       });
     }
 
-    // ---------- 精緻溪流河道與雙跨溪微拱木橋 ----------
+    // 溪流河道與雙跨溪微拱木橋
     function buildRefinedRiverAndBridges() {
       const riverGroup = new THREE.Group();
       const riverZ = 20.6;
@@ -1681,7 +1672,7 @@
       scene.add(riverGroup);
     }
 
-    // ---------- 建築 01：精緻社區公園 ----------
+    // 區域 01：社區公園
     function buildRealisticPark(cx, cz) {
       const parkGroup = new THREE.Group();
       parkGroup.position.set(cx, 0, cz);
@@ -1869,7 +1860,7 @@
       scene.add(parkGroup);
     }
 
-    // ---------- 建築 02：精緻寫實鐵工廠 ----------
+    // 區域 02：鐵工廠
     function buildRealisticFactory(cx, cz) {
       const factoryGroup = new THREE.Group();
       factoryGroup.position.set(cx, 0, cz);
@@ -2038,7 +2029,7 @@
       scene.add(factoryGroup);
     }
 
-    // ---------- 建築 03：精緻靜謐香火廟宇 ----------
+    // 區域 03：靜謐香火廟宇
     function buildRealisticQuietTemple(cx, cz) {
       const templeGroup = new THREE.Group();
       templeGroup.position.set(cx, 0, cz);
@@ -2170,7 +2161,7 @@
       scene.add(templeGroup);
     }
 
-    // ---------- 建築 04：精緻臺灣透天厝住宅區 ----------
+    // 區域 04：透天厝住宅區
     function buildRealisticResidential(cx, cz) {
       const resGroup = new THREE.Group();
       resGroup.position.set(cx, 0, cz);
@@ -2304,8 +2295,8 @@
       scene.add(resGroup);
     }
 
-    // ---------- 建築 05：精緻綠園道（完全無鐵軌，純林蔭步道與都市車道） ----------
-    function buildRealisticGreenwayNoTracks(cx, cz) {
+    // 區域 05：林蔭綠園道
+    function buildRealisticGreenway(cx, cz) {
       const gwGroup = new THREE.Group();
       gwGroup.position.set(cx, 0, cz);
 
@@ -2390,7 +2381,7 @@
       scene.add(gwGroup);
     }
 
-    // ---------- 建築 06：精緻廟埕慶典（大廟 + 紅色牌樓 + 野台布袋戲戲棚） ----------
+    // 區域 06：廟埕慶典
     function buildRealisticFestivalTemple(cx, cz) {
       const festGroup = new THREE.Group();
       festGroup.position.set(cx, 0, cz);
@@ -2527,7 +2518,7 @@
       scene.add(festGroup);
     }
 
-    // ---------- 建築 07：精緻 LaLaport 市中心 ----------
+    // 區域 07：LaLaport 市中心
     function buildRealisticLaLaport(cx, cz) {
       const mallGroup = new THREE.Group();
       mallGroup.position.set(cx, 0, cz);
@@ -2656,7 +2647,7 @@
       scene.add(mallGroup);
     }
 
-    // ---------- 建築 08：精緻臺中火車站（1917 紅磚鐘塔舊站 + 高架蝶翼新站與區間車） ----------
+    // 區域 08：臺中火車站
     function buildTaichungTrainStation(cx, cz) {
       const stationGroup = new THREE.Group();
       stationGroup.position.set(cx, 0, cz);
@@ -3009,7 +3000,7 @@
       explorerGroup.visible = !isFirstPerson;
 
       ensureAudioStarted();
-      showToast("已進入自由漫遊模式，可走過跨溪木橋探索八大區域！");
+      showToast("已進入自由漫遊模式，可走過跨溪木橋探索八大區域");
     }
 
     function exitWalkthroughMode() {
